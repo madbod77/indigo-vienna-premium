@@ -1,0 +1,7 @@
+name = "indigo-applications"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+# Secrets (set by the owner, never committed):
+#   npx wrangler@4.159.0 secret put BOT_TOKEN
+#   npx wrangler@4.159.0 secret put CHAT_ID

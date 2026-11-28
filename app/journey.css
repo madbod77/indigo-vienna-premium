@@ -528,6 +528,7 @@ h3 { font: 600 20px/1.25 var(--font); letter-spacing: -.02em; }
 .field input:focus, .field select:focus, .field textarea:focus { outline: 0; background: var(--white); border-color: var(--ink); box-shadow: 0 0 0 4px rgba(48, 36, 107, .12); }
 .field input::placeholder, .field textarea::placeholder { color: #8a8597; opacity: 1; }
 .field-error { margin: 6px 4px 0; font-size: 13px; color: #b0222e; }
+.trap-field { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .field-row { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 12px; }
 @media (min-width: 560px) { .field-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .field [aria-invalid="true"] { border-color: #b0222e; background: #fff6f6; }

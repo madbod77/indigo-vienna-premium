@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowRight, ArrowUpRight, Check, Copy } from "lucide-react";
 import { countries, type Country } from "./admissions";
+import { applyUrl } from "@/site.config";
 
 export function Consultation({ country }: { country: Country }) {
   const [name, setName] = useState("");
@@ -13,6 +14,9 @@ export function Consultation({ country }: { country: Country }) {
   const [english, setEnglish] = useState("Не знаю");
   const [gender, setGender] = useState("");
   const [draft, setDraft] = useState("");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
+  const [trap, setTrap] = useState("");
+  const sentPanel = useRef<HTMLDivElement>(null);
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState(false);
   const [touched, setTouched] = useState({ name: false, phone: false, stage: false });
@@ -27,11 +31,13 @@ export function Consultation({ country }: { country: Country }) {
   useEffect(() => {
     setDestination(countries[country].name);
     setDraft("");
+    setStatus("idle");
     setCopied(false);
     setCopyError(false);
   }, [country]);
-  function prepare(event: FormEvent<HTMLFormElement>) {
+  async function prepare(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (status === "sending") return;
     setTouched({ name: true, phone: true, stage: true });
     if (!name.trim() || !phoneOk || !stage) {
       if (!name.trim()) nameInput.current?.focus();
@@ -39,9 +45,28 @@ export function Consultation({ country }: { country: Country }) {
       else stageInput.current?.focus();
       return;
     }
-    setDraft(
-      `Вітаю, Indigo! Хочу записатися на безкоштовну консультацію щодо вступу.\n\nІм’я: ${name.trim()}\nТелефон: ${phone.trim()}\nКраїна: ${destination}\nМій етап: ${stage}\nНімецька: ${german}\nАнглійська: ${english}${gender ? `\nСтать: ${gender}` : ""}${question.trim() ? `\nЗапитання: ${question.trim()}` : ""}`,
-    );
+    const text =
+      `Вітаю, Indigo! Хочу записатися на безкоштовну консультацію щодо вступу.\n\nІм’я: ${name.trim()}\nТелефон: ${phone.trim()}\nКраїна: ${destination}\nМій етап: ${stage}\nНімецька: ${german}\nАнглійська: ${english}${gender ? `\nСтать: ${gender}` : ""}${question.trim() ? `\nЗапитання: ${question.trim()}` : ""}`;
+    if (applyUrl) {
+      setStatus("sending");
+      try {
+        const response = await fetch(applyUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name: name.trim(), phone: phone.trim(), country: destination, stage, german, english, gender, question: question.trim(), website: trap }),
+        });
+        const result = await response.json().catch(() => null);
+        if (response.ok && result?.ok) {
+          setStatus("sent");
+          requestAnimationFrame(() => sentPanel.current?.focus());
+          return;
+        }
+      } catch {
+        // мережа чи Worker недоступні — нижче запасний шлях через Telegram
+      }
+      setStatus("failed");
+    }
+    setDraft(text);
     setCopied(false);
     setCopyError(false);
     requestAnimationFrame(() => preview.current?.focus());
@@ -75,7 +100,18 @@ export function Consultation({ country }: { country: Country }) {
           </p>
         </div>
         <div className="form-panel" id="consultation-form" tabIndex={-1} data-blur="">
-          {!draft ? (
+          {status === "sent" ? (
+            <div ref={sentPanel} className="draft-panel" tabIndex={-1} role="status">
+              <p className="label">Готово</p>
+              <h3>Заявку надіслано</h3>
+              <p className="form-help">Дякуємо, {name.trim()}! Indigo отримав вашу заявку й зв’яжеться з вами за номером <span style={{ whiteSpace: "nowrap" }}>{phone.trim()}</span>.</p>
+              <div className="draft-actions">
+                <button type="button" onClick={() => { setStatus("idle"); setQuestion(""); requestAnimationFrame(() => nameInput.current?.focus()); }}>
+                  Надіслати ще одну заявку
+                </button>
+              </div>
+            </div>
+          ) : !draft ? (
             <form onSubmit={prepare} noValidate>
               <h3>Заявка на консультацію</h3>
               <p className="form-help">Заповніть кілька полів — і надішлете заявку в Telegram.</p>
@@ -214,23 +250,31 @@ export function Consultation({ country }: { country: Country }) {
                   {question.trim() ? <><br />Запитання: <mark>{question.trim()}</mark></> : null}
                 </p>
               </div>
+              <div className="trap-field" aria-hidden="true">
+                <label htmlFor="website">Не заповнюйте це поле</label>
+                <input id="website" name="website" tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} />
+              </div>
               <div className="submit-dock">
-                <button type="submit" className="cta cta-ink form-submit">Підготувати заявку <ArrowRight size={19} /></button>
+                <button type="submit" className="cta cta-ink form-submit" disabled={status === "sending"} aria-busy={status === "sending" || undefined}>
+                  {applyUrl ? (status === "sending" ? "Надсилаємо…" : "Надіслати заявку") : "Підготувати заявку"} <ArrowRight size={19} />
+                </button>
               </div>
               <p className="privacy-note">
-                Спочатку перевірте текст, потім надішліть його в Telegram @Natalia_Indigo. Сайт сам нічого не надсилає.
+                {applyUrl
+                  ? "Після натискання заявка одразу прийде в Indigo. Нічого більше робити не треба."
+                  : "Спочатку перевірте текст, потім надішліть його в Telegram @Natalia_Indigo. Сайт сам нічого не надсилає."}
               </p>
             </form>
           ) : (
             <div ref={preview} className="draft-panel" tabIndex={-1}>
-              <p className="label">Заявку підготовлено</p>
-              <h3>Залишилося надіслати</h3>
+              <p className="label">{status === "failed" ? "Не вдалося надіслати автоматично" : "Заявку підготовлено"}</p>
+              <h3>{status === "failed" ? "Надішліть через Telegram" : "Залишилося надіслати"}</h3>
               <p className="form-help">Перевірте текст. У чаті Telegram натисніть «Надіслати», щоб Indigo отримав вашу заявку.</p>
               <label className="sr-only" htmlFor="request-preview">Текст заявки</label>
               <textarea id="request-preview" className="tg-bubble draft-text" readOnly rows={13} value={draft} />
               <a className="cta cta-ink form-submit" href={"https://t.me/Natalia_Indigo?text=" + encodeURIComponent(draft)} target="_blank" rel="noreferrer">Відкрити Telegram <ArrowUpRight size={19} /></a>
               <div className="draft-actions">
-                <button type="button" onClick={() => { setDraft(""); requestAnimationFrame(() => nameInput.current?.focus()); }}>
+                <button type="button" onClick={() => { setDraft(""); setStatus("idle"); requestAnimationFrame(() => nameInput.current?.focus()); }}>
                   Змінити дані
                 </button>
                 <button type="button" onClick={copy}>
