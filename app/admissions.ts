@@ -31,7 +31,7 @@ const atAdmission = {
 };
 const univieLanguage = {
   label: "Universität Wien · мова",
-  url: "https://studieren.univie.ac.at/en/admission/german-language-proficiency/",
+  url: "https://studieren.univie.ac.at/en/applying-for-a-programme/language-proficiency/german-language-proficiency",
 };
 const atResidence = {
   label: "OeAD · перебування",
@@ -86,10 +86,10 @@ export const countries: Record<Country, CountryInfo> = {
     },
     tuition: "Залежить від вишу, громадянства і статусу",
     tuitionNote:
-      "Приклад — Universität Wien. Звичайна ціна для тих, хто не з ЄС: €726,72 за семестр (пів року навчання). Плюс €26,20 — студентський внесок ÖH (студентська спілка). Громадянам України на зимовий семестр 2026/27 за навчання платити не треба. Внесок ÖH платити все одно потрібно. Ціну підготовчих курсів дізнавайтеся окремо.",
+      "Приклад — Universität Wien. Звичайна ціна для тих, хто не з ЄС: €726,72 за семестр (пів року навчання). Плюс €26,20 — студентський внесок ÖH (студентська спілка). Громадянам України плату за навчання скасовують автоматично. Внесок ÖH платити все одно потрібно. Ціну підготовчих курсів дізнавайтеся окремо.",
     tuitionSource: {
       label: "Universität Wien · плата й пільги",
-      url: "https://studieren.univie.ac.at/en/tuition-fee/amount-tuition-fee/",
+      url: "https://studieren.univie.ac.at/en/studying-and-learning/financial-matters/amount-of-the-tuition-fee/students-union-fee",
     },
     catalogue: {
       label: "Знайти програму в Австрії",
@@ -119,10 +119,10 @@ export const countries: Record<Country, CountryInfo> = {
       {
         question: "Чи потрібен НМТ для вступу?",
         answer:
-          "Залежить від університету. Universität Wien почне вимагати НМТ (тест після школи в Україні) від частини випускників українських шкіл. Це почнеться з подання на літній семестр 2027 року. В офіційних умовах перевірте: для якого року випуску це діє, які предмети треба і скільки часу дійсний результат.",
+          "Залежить від університету. У Universität Wien — так. Якщо у вас український атестат, отриманий з 2021/22 навчального року, і ви вступаєте на бакалаврат, потрібен НМТ (тест після школи в Україні) з апостилем (міжнародною печаткою). Треба мінімум 100 балів з кожного предмета і щонайменше 4 предмети. Результат дійсний 4 роки. В інших університетах правила можуть бути інші.",
         source: {
           label: "Universität Wien · вимоги для України",
-          url: "https://studieren.univie.ac.at/zulassung/infos-drittstaaten/",
+          url: "https://studieren.univie.ac.at/en/applying-for-a-programme/international-students/country-specific-requirements-for-admission",
         },
       },
       {
@@ -137,10 +137,10 @@ export const countries: Record<Country, CountryInfo> = {
       {
         question: "Що таке підготовчі курси VWU?",
         answer:
-          "VWU — підготовчі курси для вступників до університетів Відня. Там готуються до додаткових іспитів — з мови або з предметів. Які іспити треба скласти, університет пише у своєму рішенні. На основне навчання переходять, коли виконані всі умови університету.",
+          "VWU — підготовчі курси для вступників до університетів Відня. Там готуються до додаткових іспитів — з німецької або з предметів (математика, англійська, історія чи географія). Окремо на VWU не подаються: ви подаєте документи на програму, а університет у листі про вступ пише, які іспити треба скласти. На основне навчання переходять, коли всі ці іспити складені.",
         source: {
-          label: "Universität Wien · вступ і підготовка",
-          url: "https://studieren.univie.ac.at/en/admission/bachelordiploma-programmes/zulassung/non-eueea-with-german/",
+          label: "Universität Wien · курси VWU",
+          url: "https://studieren.univie.ac.at/en/applying-for-a-programme/vwu",
         },
       },
       {
