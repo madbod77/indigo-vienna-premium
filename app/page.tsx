@@ -98,11 +98,11 @@ function Wordmark({ tone, swap = false }: { tone: "snow" | "ink"; swap?: boolean
 }
 
 const sections = (country: Country) => [
-  { href: "#directions", label: "Напрями" },
-  { href: "#guide", label: "Умови вступу" },
+  { href: "#directions", label: "Країни" },
+  { href: "#guide", label: "Умови" },
   ...(country !== "nl" ? [{ href: "#universities", label: "Університети" }] : []),
-  { href: "#budget", label: "Бюджет" },
-  { href: "#steps", label: "Як вступити" },
+  { href: "#budget", label: "Ціни" },
+  { href: "#steps", label: "Кроки" },
   { href: "#faq", label: "Питання" },
   { href: "#consultation-form", label: "Консультація" },
 ];
@@ -115,13 +115,13 @@ function Header({ country, onMenu }: { country: Country; onMenu: () => void }) {
           <Wordmark tone="snow" swap />
         </a>
         <nav className="header-nav" aria-label="Головна навігація">
-          <a href="#directions">Напрями</a>
-          <a href="#guide">Вступ</a>
-          <a href="#budget">Бюджет</a>
+          <a href="#directions">Країни</a>
+          <a href="#guide">Умови</a>
+          <a href="#budget">Ціни</a>
           <a href="#faq">Питання</a>
         </nav>
         <button type="button" className="header-guide" onClick={onMenu} aria-haspopup="dialog">
-          <span>Довідник:</span> {countries[country].name} <ChevronDown size={16} />
+          <span>Країна:</span> {countries[country].name} <ChevronDown size={16} />
         </button>
         <a className="header-cta cta cta-light cta-s" href="#consultation-form">Консультація</a>
         <button type="button" className="header-menu" onClick={onMenu} aria-haspopup="dialog" aria-label="Меню"><Menu size={19} /></button>
@@ -133,7 +133,7 @@ function Header({ country, onMenu }: { country: Country; onMenu: () => void }) {
 function RouteSheet({ open, onClose, country, choose }: { open: boolean; onClose: () => void; country: Country; choose: (c: Country) => void }) {
   return (
     <Sheet open={open} onClose={onClose} label="Меню" className="route-sheet">
-      <p className="sheet-title">Довідник: {countries[country].name}</p>
+      <p className="sheet-title">Обрана країна: {countries[country].name}</p>
       <ul className="sheet-countries">
         {order.map((id) => (
           <li key={id}>
@@ -244,7 +244,7 @@ function UniversityTicker() {
       aria-label={`Офіційні сторінки вступу в довіднику: ${list.length} університетів`}
     >
       <div className="wrap ticker-head">
-        <p className="ticker-label"><b className="num">{list.length}</b><span>офіційних сторінок вступу<small>добірка довідника — не партнери й не рейтинг</small></span></p>
+        <p className="ticker-label"><b className="num">{list.length}</b><span>офіційних сайтів університетів<small>просто приклади — не рейтинг і не партнери</small></span></p>
         <button type="button" className="ticker-pause" aria-pressed={paused} onClick={() => setPaused(!paused)}
           aria-label="Пауза стрічки">{paused ? <Play size={16} /> : <Pause size={16} />}</button>
       </div>
@@ -266,24 +266,24 @@ function Departures({ country, choose }: { country: Country; choose: (c: Country
       <div className="wrap">
         <div className="departures-head">
           <div>
-            <p className="label label-night">Три напрями. Ваш вибір.</p>
-            <Title id="directions-title" lines={["Три напрями.", "Безліч можливостей."]} />
+            <p className="label label-night">Спершу оберіть країну</p>
+            <Title id="directions-title" lines={["Три країни.", "Оберіть свою."]} />
           </div>
           <div className="departures-lead" data-blur="">
-            <p>Оберіть, де почнеться ваша нова історія. Умови вступу, бюджет і наступні кроки — усе зібрано в одному місці.</p>
-            <p className="levels" role="group" aria-label="Освітні можливості"><span>Бакалаврат</span><span>Магістратура</span><span>Підготовчі програми</span></p>
+            <p>Натисніть на країну — і побачите все про неї: як вступити, скільки коштує і що робити далі.</p>
+            <p className="levels" role="group" aria-label="Освітні можливості"><span>Бакалаврат — після школи</span><span>Магістратура — після бакалаврату</span><span>Підготовчі курси</span></p>
           </div>
         </div>
         <ul className="board" data-reveal="">
           {order.map((id, i) => (
             <li key={id} style={{ "--d": `${i * 90}ms` } as React.CSSProperties}>
               <button type="button" className="board-card" aria-pressed={country === id}
-                onClick={() => choose(id, { scroll: true })} aria-label={`${countries[id].name} — дослідити напрям`}>
+                onClick={() => choose(id, { scroll: true })} aria-label={`${countries[id].name} — дізнатися більше`}>
                 <span className="board-thumb" aria-hidden="true" style={{ "--streak": `url(${basePath}/images/${countries[id].image.replace(".jpg", "-streak.webp")})` } as React.CSSProperties}>
                   <img className="thumb-sharp" src={`${basePath}/images/${countries[id].image.replace(".jpg", "-800.webp")}`}
                     srcSet={`${basePath}/images/${countries[id].image.replace(".jpg", "-480.webp")} 480w, ${basePath}/images/${countries[id].image.replace(".jpg", "-800.webp")} 800w`}
                     sizes="(max-width: 760px) 92vw, 33vw" alt="" width="800" height="600" loading="lazy" decoding="async" />
-                  <span className="board-cost"><b>{countries[id].living}</b> життя на місяць · орієнтир</span>
+                  <span className="board-cost"><b>{countries[id].living}</b> на місяць, приблизно</span>
                 </span>
                 <span className="board-body">
                   <span className="board-top">
@@ -292,7 +292,7 @@ function Departures({ country, choose }: { country: Country; choose: (c: Country
                   </span>
                   {country === id && <span className="board-local">{countries[id].local}</span>}
                   <span className="board-caption">{countries[id].caption}</span>
-                  <span className="board-go">Дослідити напрям <ArrowUpRight size={17} /></span>
+                  <span className="board-go">Дізнатися більше <ArrowUpRight size={17} /></span>
                 </span>
               </button>
             </li>
@@ -322,12 +322,12 @@ function UniversityRail({ country, list, expanded, onToggle, toggleRef }: {
     <section key={country} className="universities" id="universities" aria-labelledby="universities-title">
       <div className="universities-head">
         <div>
-          <p className="label">{country === "de" ? "Різні міста. Ваш напрям." : "Місто, у якому навчаються"}</p>
-          <h3 id="universities-title" className="h3-display">Знайомтесь: університети {country === "de" ? "Німеччини" : "Відня"}</h3>
+          <p className="label">{country === "de" ? "Де можна вчитися" : "Де можна вчитися у Відні"}</p>
+          <h3 id="universities-title" className="h3-display">Університети {country === "de" ? "Німеччини" : "Відня"}</h3>
         </div>
         <span className="university-count">{list.length} закладів</span>
       </div>
-      <p className="university-note">Добірка для знайомства з напрямами. Це не рейтинг і не перелік партнерів Indigo. Правила вступу визначає кожен заклад. {country === "de" ? "На фото — кампуси університетів; автори й ліцензії вказані внизу сторінки." : "Зображення кампусів — візуальні ілюстрації."}</p>
+      <p className="university-note">Це просто приклади, щоб познайомитися. Це не рейтинг «найкращих» і не партнери Indigo. У кожного університету свої правила вступу. {country === "de" ? "На фото — справжні кампуси. Хто знімав, написано внизу сторінки." : "Картинки кампусів — це малюнки, а не фото."}</p>
       <ul id="university-list" ref={rail} className={"rail" + (expanded ? " is-grid" : "")} data-blur="">
         {list.map((university, index) => (
           <li key={university.name} data-i={index} tabIndex={-1}>
@@ -340,7 +340,7 @@ function UniversityRail({ country, list, expanded, onToggle, toggleRef }: {
             <p className="uni-kicker">{country === "de" ? university.city : "Відень"} · {university.category}</p>
             <h4>{university.name}</h4>
             <p className="uni-text">{university.description}</p>
-            <a href={university.url} className="text-link" target="_blank" rel="noreferrer" aria-label={`Про вступ: ${university.name}`}>Про вступ <ArrowUpRight size={16} /></a>
+            <a href={university.url} className="text-link" target="_blank" rel="noreferrer" aria-label={`Правила вступу: ${university.name}`}>Правила вступу <ArrowUpRight size={16} /></a>
           </li>
         ))}
       </ul>
@@ -350,7 +350,7 @@ function UniversityRail({ country, list, expanded, onToggle, toggleRef }: {
         </div>
       )}
       <button ref={toggleRef} type="button" className="row-button pill-button" aria-expanded={expanded} aria-controls="university-list" onClick={onToggle}>
-        {expanded ? "Згорнути добірку" : `Переглянути всі ${list.length} університетів`}<ChevronDown size={18} style={{ transform: expanded ? "rotate(180deg)" : undefined }} />
+        {expanded ? "Показати менше" : `Показати всі ${list.length} університетів`}<ChevronDown size={18} style={{ transform: expanded ? "rotate(180deg)" : undefined }} />
       </button>
     </section>
   );
@@ -364,7 +364,7 @@ function LivingCompare({ country }: { country: Country }) {
   const lo = 800, hi = 1600, pct = (x: number) => ((x - lo) / (hi - lo)) * 100;
   return (
     <div className="compare" data-reveal="">
-      <p className="label">Життя на місяць · три країни</p>
+      <p className="label">Життя на місяць: порівняння трьох країн</p>
       <ul>
         {order.map((id, i) => {
           const r = parse(countries[id].living);
@@ -382,7 +382,7 @@ function LivingCompare({ country }: { country: Country }) {
         })}
       </ul>
       <div className="cmp-scale" aria-hidden="true"><span>€800</span><span>€1 200</span><span>€1 600</span></div>
-      <p className="cmp-note">Орієнтири по країні з різних джерел; у великих містах витрати можуть бути вищими.</p>
+      <p className="cmp-note">Суми приблизні, з офіційних сайтів кожної країни. У великих містах може бути дорожче.</p>
       <p className="cmp-sources">Джерела: {order.map((id, i) => <span key={id}>{i ? " · " : ""}<a href={countries[id].livingSource.url} target="_blank" rel="noreferrer">{countries[id].livingSource.label}</a></span>)}</p>
     </div>
   );
@@ -417,14 +417,14 @@ function Steps({ country }: { country: Country }) {
     <section className="steps day" id="steps" aria-labelledby="steps-title">
       <div className="wrap">
         <div className="steps-head">
-          <p className="label">{info.name} · шлях до навчання</p>
-          <Title id="steps-title" lines={["Від «хочу» —", "до плану дій."]} />
+          <p className="label">{info.name} · що робити по черзі</p>
+          <Title id="steps-title" lines={["Що робити", "крок за кроком."]} />
         </div>
         <ol className="stack" ref={list} key={country}>
           {info.steps.map((step, i) => (
-            <li key={step.title} className="stack-card" data-step={i} style={{ "--i": i, "--city-blur": `url(${basePath}/images/${cityFile[country]}-portrait-soft.webp)`, "--city-sharp": `url(${basePath}/images/${cityFile[country]}-portrait-480.webp)` } as React.CSSProperties}>
+            <li key={step.title} className="stack-card" data-step={i} style={{ "--i": i, "--city-blur": `url(${basePath}/images/${cityFile[country]}-portrait-soft.webp)`, "--city-sharp": `url(${basePath}/images/${cityFile[country]}-portrait.webp)`, "--city-wide-blur": `url(${basePath}/images/${cityFile[country]}-blur.webp)`, "--city-wide-sharp": `url(${basePath}/images/${cityFile[country]}-${country === "nl" ? 900 : 1600}.webp)` } as React.CSSProperties}>
               <span className="stack-city" aria-hidden="true" />
-              <p className="stack-k">Етап {i + 1} з {info.steps.length}</p>
+              <p className="stack-k">Крок {i + 1} з {info.steps.length}</p>
               <h3>{step.title}</h3>
               <p className="stack-text">{step.text}</p>
               <span className="card-shade" aria-hidden="true" />
@@ -432,7 +432,7 @@ function Steps({ country }: { country: Country }) {
           ))}
         </ol>
         <div className="steps-footer" data-blur="">
-          <p>Ще не визначилися з країною чи спеціальністю? Це теж хороша точка для першої розмови.</p>
+          <p>Ще не знаєте, яку країну чи професію обрати? Нічого страшного — саме з цього й починається перша розмова.</p>
           <a className="cta cta-ink" href="#consultation-form">Поговорити з Indigo <ArrowUpRight size={18} /></a>
         </div>
       </div>
@@ -465,7 +465,7 @@ function Faq({ country, all, setAll, onMenu }: { country: Country; all: boolean;
         <div className="faq-head">
           <p className="label">{info.name} · питання й відповіді</p>
           <Title id="faq-title" lines={["Важливі питання.", "Прості відповіді."]} />
-          <p className="faq-sub">Короткі відповіді та офіційні джерела для вашого рішення.</p>
+          <p className="faq-sub">Під кожною відповіддю — посилання на офіційний сайт, де це написано.</p>
           <button type="button" className="text-link" onClick={onMenu}>Змінити країну <ArrowRight size={16} /></button>
         </div>
         <div className="faq-index" key={country} data-blur="">
@@ -486,7 +486,7 @@ function Faq({ country, all, setAll, onMenu }: { country: Country; all: boolean;
             </details>
           ))}
           <button className="row-button faq-more" type="button" aria-expanded={all} onClick={() => setAll(!all)}>
-            {all ? "Показати менше" : "Ще 4 питання: робота, стипендії та майбутнє"}
+            {all ? "Показати менше" : "Показати ще 4 питання"}
             <ChevronDown size={17} style={{ transform: all ? "rotate(180deg)" : undefined }} />
           </button>
         </div>
@@ -694,7 +694,7 @@ export default function Home({ initialCountry }: { initialCountry?: Country } = 
         <section className="guide day" id="guide" aria-labelledby="guide-title">
           <div className="wrap">
             <div className="guide-head" data-reveal="">
-              <p className="label">Можливості та вимоги</p>
+              <p className="label">Хто і як може вступити</p>
               <h2 id="guide-title" className="h2 sentence">
                 Ваш вступ до{" "}
                 <button type="button" className="sentence-country" onClick={() => setMenu(true)} aria-haspopup="dialog" aria-label={`${genitive(country)} — змінити країну`}>
@@ -728,11 +728,11 @@ export default function Home({ initialCountry }: { initialCountry?: Country } = 
         <Suspense fallback={null}>
         <section className="budget day" id="budget" aria-labelledby="budget-title">
           <div className="wrap">
-            <p className="label">{info.name} · фінанси</p>
-            <Title id="budget-title" lines={["Великі плани.", "Ясний бюджет."]} />
+            <p className="label">{info.name} · гроші</p>
+            <Title id="budget-title" lines={["Скільки", "це коштує."]} />
             <div className="budget-grid" data-blur="">
               <div className="living-cost">
-                <p className="label">Життя на місяць</p>
+                <p className="label">Життя на місяць, приблизно</p>
                 <p className="cost-number num" key={"cost-" + country}>{info.living}</p>
                 <p>{info.livingNote}</p>
                 <SourceLink source={info.livingSource} />
@@ -744,15 +744,15 @@ export default function Home({ initialCountry }: { initialCountry?: Country } = 
                   <SourceLink source={info.tuitionSource} />
                 </div>
                 <div className="extra-cost">
-                  <h3>Що додати до бюджету</h3>
-                  <p>Переклади та засвідчення документів, подання заяв, мовні іспити чи підготовка, дорога та депозит за житло.</p>
+                  <h3>Що ще доведеться оплатити</h3>
+                  <p>Переклад і завірення документів, подання заяв, мовні іспити або курси, дорогу і депозит (заставу) за житло.</p>
                   <a href="#consultation-form" className="text-link">Обговорити свою ситуацію <ArrowUpRight size={16} /></a>
                 </div>
               </div>
             </div>
             <LivingCompare country={country} />
             <p className="data-date">
-              Орієнтири перевірено {country === "nl" ? "8 жовтня 2026" : "19 вересня 2026"}. Остаточні суми й пільги звіряйте для свого закладу, набору та статусу.
+              Суми перевірені {country === "nl" ? "8 жовтня 2026" : "19 вересня 2026"}. Точну ціну і знижки уточнюйте у своєму університеті — вони залежать від програми і вашого статусу.
             </p>
           </div>
         </section>
@@ -775,7 +775,7 @@ export default function Home({ initialCountry }: { initialCountry?: Country } = 
             <a href="#main">Нагору <ArrowRight size={15} /></a>
           </div>
           <div className="footer-meta">
-            <p>Вимоги залежать від програми та вашої ситуації. Рішення про зарахування приймає навчальний заклад.</p>
+            <p>Правила залежать від програми і вашої ситуації. Чи вас приймуть — вирішує сам університет.</p>
             <details className="photo-credits">
               <summary>Автори фотографій <ChevronDown size={15} /></summary>
               <p>

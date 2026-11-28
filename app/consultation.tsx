@@ -8,14 +8,21 @@ export function Consultation({ country }: { country: Country }) {
   const [destination, setDestination] = useState<string>(countries[country].name);
   const [stage, setStage] = useState("");
   const [question, setQuestion] = useState("");
+  const [phone, setPhone] = useState("");
+  const [german, setGerman] = useState("Не знаю");
+  const [english, setEnglish] = useState("Не знаю");
+  const [gender, setGender] = useState("");
   const [draft, setDraft] = useState("");
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState(false);
-  const [touched, setTouched] = useState({ name: false, stage: false });
+  const [touched, setTouched] = useState({ name: false, phone: false, stage: false });
   const nameError = touched.name && !name.trim();
+  const phoneOk = phone.replace(/\D/g, "").length >= 9;
+  const phoneError = touched.phone && !phoneOk;
   const stageError = touched.stage && !stage;
   const preview = useRef<HTMLDivElement>(null);
   const nameInput = useRef<HTMLInputElement>(null);
+  const phoneInput = useRef<HTMLInputElement>(null);
   const stageInput = useRef<HTMLSelectElement>(null);
   useEffect(() => {
     setDestination(countries[country].name);
@@ -25,14 +32,15 @@ export function Consultation({ country }: { country: Country }) {
   }, [country]);
   function prepare(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setTouched({ name: true, stage: true });
-    if (!name.trim() || !stage) {
+    setTouched({ name: true, phone: true, stage: true });
+    if (!name.trim() || !phoneOk || !stage) {
       if (!name.trim()) nameInput.current?.focus();
+      else if (!phoneOk) phoneInput.current?.focus();
       else stageInput.current?.focus();
       return;
     }
     setDraft(
-      `Вітаю, Indigo! Хочу записатися на безкоштовну консультацію щодо вступу.\n\nІм’я: ${name.trim()}\nКраїна: ${destination}\nМій етап: ${stage}${question.trim() ? `\nЗапитання: ${question.trim()}` : ""}`,
+      `Вітаю, Indigo! Хочу записатися на безкоштовну консультацію щодо вступу.\n\nІм’я: ${name.trim()}\nТелефон: ${phone.trim()}\nКраїна: ${destination}\nМій етап: ${stage}\nНімецька: ${german}\nАнглійська: ${english}${gender ? `\nСтать: ${gender}` : ""}${question.trim() ? `\nЗапитання: ${question.trim()}` : ""}`,
     );
     setCopied(false);
     setCopyError(false);
@@ -54,12 +62,12 @@ export function Consultation({ country }: { country: Country }) {
           <p className="label">Ваш перший крок</p>
           <h2 id="consultation-title" className="h2" data-reveal><span className="w" style={{ "--d": "0ms" } as React.CSSProperties}>Спочатку</span> <span className="w" style={{ "--d": "45ms" } as React.CSSProperties}>—</span><br /><span className="h-soft"><span className="w" style={{ "--d": "90ms" } as React.CSSProperties}>просто</span> <span className="w" style={{ "--d": "135ms" } as React.CSSProperties}>розмова.</span></span></h2>
           <p className="lead">
-            Запишіться на безкоштовну консультацію. Обговоримо ваш напрям, рівень мови, бюджет і питання, з яких варто почати.
+            Запишіться на безкоштовну консультацію. Разом подумаємо: що вчити, як у вас з мовою, скільки грошей потрібно і з чого почати.
           </p>
           <ul className="consult-topics" data-blur="">
-            <li>Вибір країни та програми</li>
-            <li>Вимоги й документи</li>
-            <li>Терміни та наступні кроки</li>
+            <li>Яку країну і програму обрати</li>
+            <li>Що потрібно і які документи</li>
+            <li>Коли подаватися і що робити далі</li>
           </ul>
           <p className="contact-alternative">
             Зручніше поговорити?
@@ -70,7 +78,7 @@ export function Consultation({ country }: { country: Country }) {
           {!draft ? (
             <form onSubmit={prepare} noValidate>
               <h3>Заявка на консультацію</h3>
-              <p className="form-help">Кілька деталей — і ви зможете надіслати заявку в Telegram.</p>
+              <p className="form-help">Заповніть кілька полів — і надішлете заявку в Telegram.</p>
               <div className="field">
                 <label htmlFor="applicant-name">Ваше ім’я</label>
                 <input
@@ -91,6 +99,27 @@ export function Consultation({ country }: { country: Country }) {
                 {nameError && <p className="field-error" id="name-error" aria-live="polite">Вкажіть, будь ласка, ваше ім’я.</p>}
               </div>
               <div className="field">
+                <label htmlFor="applicant-phone">Номер телефону</label>
+                <input
+                  ref={phoneInput}
+                  id="applicant-phone"
+                  name="phone"
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  enterKeyHint="next"
+                  required
+                  maxLength={24}
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  onBlur={() => setTouched((value) => ({ ...value, phone: true }))}
+                  aria-invalid={phoneError || undefined}
+                  aria-describedby={phoneError ? "phone-error" : undefined}
+                  placeholder="+380 …"
+                />
+                {phoneError && <p className="field-error" id="phone-error" aria-live="polite">Вкажіть номер телефону, щоб ми могли зв’язатися.</p>}
+              </div>
+              <div className="field">
                 <label htmlFor="destination">Країна навчання</label>
                 <select id="destination" name="country" value={destination} onChange={(e) => setDestination(e.target.value)}>
                   <option>Австрія</option>
@@ -100,7 +129,7 @@ export function Consultation({ country }: { country: Country }) {
                 </select>
               </div>
               <div className="field">
-                <label htmlFor="stage">Ваш етап</label>
+                <label htmlFor="stage">Хто ви зараз</label>
                 <select
                   ref={stageInput}
                   id="stage"
@@ -112,7 +141,7 @@ export function Consultation({ country }: { country: Country }) {
                   onChange={(e) => setStage(e.target.value)}
                   required
                 >
-                  <option value="" disabled>Оберіть етап</option>
+                  <option value="" disabled>Оберіть варіант</option>
                   <option>Ще навчаюся у школі</option>
                   <option>Маю атестат</option>
                   <option>Навчаюся у виші</option>
@@ -120,7 +149,37 @@ export function Consultation({ country }: { country: Country }) {
                   <option>Звертаюся як мама / тато</option>
                   <option>Інша ситуація</option>
                 </select>
-                {stageError && <p className="field-error" id="stage-error" aria-live="polite">Оберіть ваш етап навчання.</p>}
+                {stageError && <p className="field-error" id="stage-error" aria-live="polite">Оберіть, хто ви зараз.</p>}
+              </div>
+              <div className="field-row">
+                <div className="field">
+                  <label htmlFor="german">Німецька — приблизний рівень</label>
+                  <select id="german" name="german" value={german} onChange={(e) => setGerman(e.target.value)}>
+                  <option>Не знаю</option>
+                  <option>Не вчив(-ла)</option>
+                  <option>Початковий (A1–A2)</option>
+                  <option>Середній (B1–B2)</option>
+                  <option>Високий (C1–C2)</option>
+                  </select>
+                </div>
+                <div className="field">
+                  <label htmlFor="english">Англійська — приблизний рівень</label>
+                  <select id="english" name="english" value={english} onChange={(e) => setEnglish(e.target.value)}>
+                  <option>Не знаю</option>
+                  <option>Не вчив(-ла)</option>
+                  <option>Початковий (A1–A2)</option>
+                  <option>Середній (B1–B2)</option>
+                  <option>Високий (C1–C2)</option>
+                  </select>
+                </div>
+              </div>
+              <div className="field">
+                <label htmlFor="gender">Стать того, хто вступає <span>Необов’язково</span></label>
+                <select id="gender" name="gender" value={gender} onChange={(e) => setGender(e.target.value)}>
+                  <option value="">Не вказувати</option>
+                  <option>Хлопець</option>
+                  <option>Дівчина</option>
+                </select>
               </div>
               <div className="field">
                 <label htmlFor="question">Що вас цікавить? <span>Необов’язково</span></label>
@@ -142,9 +201,16 @@ export function Consultation({ country }: { country: Country }) {
                   <br /><br />
                   Ім’я: <mark key={"n" + name.trim()}>{name.trim() || "…"}</mark>
                   <br />
+                  Телефон: <mark key={"p" + phone.trim()}>{phone.trim() || "…"}</mark>
+                  <br />
                   Країна: <mark key={"d" + destination}>{destination}</mark>
                   <br />
                   Мій етап: <mark key={"s" + stage}>{stage || "…"}</mark>
+                  <br />
+                  Німецька: <mark key={"g" + german}>{german}</mark>
+                  <br />
+                  Англійська: <mark key={"e" + english}>{english}</mark>
+                  {gender ? <><br />Стать: <mark>{gender}</mark></> : null}
                   {question.trim() ? <><br />Запитання: <mark>{question.trim()}</mark></> : null}
                 </p>
               </div>
@@ -152,7 +218,7 @@ export function Consultation({ country }: { country: Country }) {
                 <button type="submit" className="cta cta-ink form-submit">Підготувати заявку <ArrowRight size={19} /></button>
               </div>
               <p className="privacy-note">
-                Спочатку перевірте текст, потім надішліть його в Telegram @Natalia_Indigo. Форма сама повідомлень не надсилає.
+                Спочатку перевірте текст, потім надішліть його в Telegram @Natalia_Indigo. Сайт сам нічого не надсилає.
               </p>
             </form>
           ) : (
@@ -161,7 +227,7 @@ export function Consultation({ country }: { country: Country }) {
               <h3>Залишилося надіслати</h3>
               <p className="form-help">Перевірте текст. У чаті Telegram натисніть «Надіслати», щоб Indigo отримав вашу заявку.</p>
               <label className="sr-only" htmlFor="request-preview">Текст заявки</label>
-              <textarea id="request-preview" className="tg-bubble draft-text" readOnly rows={9} value={draft} />
+              <textarea id="request-preview" className="tg-bubble draft-text" readOnly rows={13} value={draft} />
               <a className="cta cta-ink form-submit" href={"https://t.me/Natalia_Indigo?text=" + encodeURIComponent(draft)} target="_blank" rel="noreferrer">Відкрити Telegram <ArrowUpRight size={19} /></a>
               <div className="draft-actions">
                 <button type="button" onClick={() => { setDraft(""); requestAnimationFrame(() => nameInput.current?.focus()); }}>

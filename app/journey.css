@@ -457,6 +457,9 @@ h3 { font: 600 20px/1.25 var(--font); letter-spacing: -.02em; }
   .stack { max-width: 1040px; margin-inline: auto; }
   .stack-card { padding: 40px 48px; display: grid; grid-template-columns: 5fr 7fr; column-gap: 48px; align-items: end; }
   .stack-k { grid-column: 1 / -1; justify-self: start; }
+  /* wide cards: the landscape photo at cover, so the city stays sharp on desktop (the portrait crop at 160% was upscaled ~6×) */
+  .stack-city { background: var(--city-wide-blur) 50% 30% / cover no-repeat; }
+  .stack-city::before { background: var(--city-wide-sharp) 50% 30% / cover no-repeat; }
   .stack-card h3 { font-size: 44px; margin: 0; }
   .stack-text { font-size: 17px; line-height: 1.55; }
   .motion .stack-card { margin-bottom: 30vh; }
@@ -525,6 +528,8 @@ h3 { font: 600 20px/1.25 var(--font); letter-spacing: -.02em; }
 .field input:focus, .field select:focus, .field textarea:focus { outline: 0; background: var(--white); border-color: var(--ink); box-shadow: 0 0 0 4px rgba(48, 36, 107, .12); }
 .field input::placeholder, .field textarea::placeholder { color: #8a8597; opacity: 1; }
 .field-error { margin: 6px 4px 0; font-size: 13px; color: #b0222e; }
+.field-row { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 12px; }
+@media (min-width: 560px) { .field-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .field [aria-invalid="true"] { border-color: #b0222e; background: #fff6f6; }
 .tg-preview { margin: 18px 0 16px; padding: 14px; border-radius: var(--r-l); background: #e9e6f3; }
 .tg-head { font-size: 12px; color: var(--mute-p); margin-bottom: 8px; }

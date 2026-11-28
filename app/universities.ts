@@ -2,7 +2,7 @@
 export const universities = [
   {
     "name": "Universität Wien",
-    "category": "Класичний університет",
+    "category": "Університет з багатьма напрямами",
     "description": "Гуманітарні, природничі та соціальні науки",
     "url": "https://studieren.univie.ac.at/zulassungsverfahren/bachelor-diplomstudien/"
   },
@@ -20,7 +20,7 @@ export const universities = [
   },
   {
     "name": "Hochschule Campus Wien",
-    "category": "Прикладні науки",
+    "category": "Виш з більшою практикою",
     "description": "Здоров’я, соціальна робота, технології та інші напрями",
     "url": "https://www.hcw.ac.at/studium-weiterbildung/bewerbung-und-aufnahme"
   },
@@ -32,7 +32,7 @@ export const universities = [
   },
   {
     "name": "BOKU University",
-    "category": "Науки про життя",
+    "category": "Природа й біологія",
     "description": "Довкілля, природні ресурси й біотехнології",
     "url": "https://boku.ac.at/en/studienservices/themen/zulassung/"
   },
@@ -50,13 +50,13 @@ export const universities = [
   },
   {
     "name": "FH Technikum Wien",
-    "category": "Прикладна інженерія",
+    "category": "Інженерія з практикою",
     "description": "Технології, інженерія та цифрові системи",
     "url": "https://www.technikum-wien.at/en/student-guide/admissions-process/"
   },
   {
     "name": "FHWien der WKW",
-    "category": "Прикладний бізнес",
+    "category": "Бізнес з практикою",
     "description": "Менеджмент і комунікації",
     "url": "https://www.fh-wien.ac.at/en/study/application/"
   }

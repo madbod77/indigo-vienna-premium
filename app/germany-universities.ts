@@ -18,7 +18,7 @@ export const germanUniversities: CampusUniversity[] = [
   {
     "name": "Freie Universität Berlin",
     "city": "Берлін",
-    "category": "Класичний університет",
+    "category": "Університет з багатьма напрямами",
     "description": "Гуманітарні, соціальні та природничі науки",
     "url": "https://www.fu-berlin.de/en/studium/bewerbung/index.html",
     "image": "de-01-freie-universitaet-berlin",
@@ -54,7 +54,7 @@ export const germanUniversities: CampusUniversity[] = [
   {
     "name": "Universität Hamburg",
     "city": "Гамбург",
-    "category": "Класичний університет",
+    "category": "Університет з багатьма напрямами",
     "description": "Природничі й гуманітарні науки, економіка та право",
     "url": "https://www.uni-hamburg.de/en/campuscenter/bewerbung.html",
     "image": "de-03-universitaet-hamburg",
@@ -72,7 +72,7 @@ export const germanUniversities: CampusUniversity[] = [
   {
     "name": "Universität Leipzig",
     "city": "Лейпциг",
-    "category": "Класичний університет",
+    "category": "Університет з багатьма напрямами",
     "description": "Мови, соціальні й природничі науки та медицина",
     "url": "https://www.uni-leipzig.de/en/international/studying-at-leipzig-university/application-and-preparing-to-study",
     "image": "de-04-universitaet-leipzig",
@@ -108,7 +108,7 @@ export const germanUniversities: CampusUniversity[] = [
   {
     "name": "Universität Bonn",
     "city": "Бонн",
-    "category": "Класичний університет",
+    "category": "Університет з багатьма напрямами",
     "description": "Природничі, гуманітарні та соціальні науки",
     "url": "https://www.uni-bonn.de/en/studying/application-admission-and-enrollment/application-admission-and-enrollment",
     "image": "de-06-universitaet-bonn",
@@ -126,7 +126,7 @@ export const germanUniversities: CampusUniversity[] = [
   {
     "name": "Universität Heidelberg",
     "city": "Гайдельберг",
-    "category": "Класичний університет",
+    "category": "Університет з багатьма напрямами",
     "description": "Медицина, природничі та гуманітарні науки",
     "url": "https://www.uni-heidelberg.de/en/study/application-enrolment",
     "image": "de-07-universitaet-heidelberg",
@@ -146,7 +146,7 @@ export const germanUniversities: CampusUniversity[] = [
   {
     "name": "Humboldt-Universität zu Berlin",
     "city": "Берлін",
-    "category": "Класичний університет",
+    "category": "Університет з багатьма напрямами",
     "description": "Гуманітарні, соціальні та природничі науки",
     "url": "https://www.studienplatz.hu-berlin.de/bewerbungscheck/index.xhtml",
     "image": "de-08-humboldt-universitaet-berlin",

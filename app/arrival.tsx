@@ -247,34 +247,34 @@ export function Arrival({
       <div className="arrival-one" ref={screen}>
         <div className="wrap arrival-copy">
           <p className="city-line" aria-live="polite"><span key={country}>{info.city}</span></p>
-          <h1 id="hero-title"><span className="h1-line">Ваша освіта.</span><br /><span className="h1-line h1-soft">Без кордонів.</span></h1>
-          <p className="arrival-lead">Від першого «куди?» до ясного плану вступу. Знайдіть свій напрям разом з Indigo.</p>
+          <h1 id="hero-title"><span className="h1-line">Вступ за кордон.</span><br /><span className="h1-line h1-soft">Просто про все.</span></h1>
+          <p className="arrival-lead">Пояснюємо, як вступити до університету в Австрії, Німеччині чи Нідерландах. Простими словами і з безкоштовною консультацією.</p>
           <div className="arrival-choice">
             <CountryTabs country={country} onChange={(value) => choose(value)} withPrices className="tabs-night" />
-            <a className="text-link link-night arrival-directions" href="#directions">Обрати напрям <ArrowRight size={17} /></a>
+            <a className="text-link link-night arrival-directions" href="#directions">Обрати країну <ArrowRight size={17} /></a>
           </div>
           <div className="arrival-actions">
             <a className="cta cta-light arrival-cta" href="#consultation-form">Обговорити план вступу <ArrowUpRight size={19} /></a>
-            <p className="arrival-note"><span className="note-dot" aria-hidden="true" />Консультація безкоштовна<a className="arrival-pick" href="#directions">Обрати напрям <ArrowRight size={15} /></a></p>
+            <p className="arrival-note"><span className="note-dot" aria-hidden="true" />Консультація безкоштовна<a className="arrival-pick" href="#directions">Обрати країну <ArrowRight size={15} /></a></p>
           </div>
         </div>
       </div>
       <div className="arrival-two">
         <div className="wrap arrival-two-grid">
           <div className="arrival-facts-wrap">
-            <p className="label label-night" data-blur="">Ваш новий горизонт</p>
+            <p className="label label-night" data-blur="">Коротко про країну</p>
             <dl className="arrival-facts" key={"facts-" + country} aria-label={`${info.name} коротко`} data-blur="">
-              <div className="widget widget-wide"><dt>Життя на місяць · орієнтир по країні</dt><dd className="num">{info.living}</dd></div>
-              <div className="widget"><dt>Навчання</dt><dd className="fact-text">{info.tuition.replace(/-/g, "‑")}</dd></div>
-              <div className="widget"><dt>{country === "nl" ? "Програми" : `${info.name}: у довіднику`}</dt><dd className="num num-s">{country === "nl" ? "Studyfinder" : `${universitiesCount} університетів`}</dd></div>
+              <div className="widget widget-wide"><dt>Життя на місяць, приблизно</dt><dd className="num">{info.living}</dd></div>
+              <div className="widget"><dt>Плата за навчання</dt><dd className="fact-text">{info.tuition.replace(/-/g, "‑")}</dd></div>
+              <div className="widget"><dt>{country === "nl" ? "Програми" : "У нашому списку"}</dt><dd className="num num-s">{country === "nl" ? "Studyfinder" : `${universitiesCount} університетів`}</dd></div>
             </dl>
           </div>
           <div className="arrival-next">
-            <p className="arrival-quote" data-blur="">Великі зміни починаються з одного зрозумілого кроку.</p>
+            <p className="arrival-quote" data-blur="">Не знаєте, з чого почати? Почніть з цих трьох розділів.</p>
             <nav className="row-links glass-list" aria-label="Швидкі розділи" data-blur="">
-              <a href="#guide"><span>Умови вступу<small>Освіта, мова, документи</small></span><ArrowUpRight size={20} /></a>
-              <a href="#budget"><span>Планування бюджету<small>Навчання та життя</small></span><ArrowUpRight size={20} /></a>
-              <a href="#steps"><span>Ваш наступний крок<small>Від вибору до подання</small></span><ArrowUpRight size={20} /></a>
+              <a href="#guide"><span>Хто може вступити<small>Атестат, мова, документи</small></span><ArrowUpRight size={20} /></a>
+              <a href="#budget"><span>Скільки це коштує<small>Навчання і життя</small></span><ArrowUpRight size={20} /></a>
+              <a href="#steps"><span>Що робити по черзі<small>4 кроки: від вибору до переїзду</small></span><ArrowUpRight size={20} /></a>
             </nav>
           </div>
         </div>

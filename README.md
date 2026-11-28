@@ -119,3 +119,10 @@ npm run preview
 All nine owner-selected reference photos replace the German university images in the existing order. Seven higher-resolution source photos were recovered; Humboldt (1000×667) and RWTH (1200×1600) use separate original attachments provided by the owner. Names, descriptions, admission links, layout and country data are unchanged. See THIRD_PARTY_NOTICES.md for photographer/source details and concrete FU use restrictions. Original source JPEG/WebP bytes are preserved.
 
 Перевірка цієї заміни: build, TypeScript та lint пройшли; незалежно звірено порядок, назви, посилання, розміри й SHA256 дев’яти встановлених та локально доступних файлів. Остаточну візуальну перевірку в браузері пропущено за прямою вказівкою власника 11.10.2026. Оригінали разом мають 17,416,824 байти.
+
+## Прості тексти й розширена форма, Claude 28.11.2026
+
+- Запит власника: «щоб наповнення сайта було зрозуміло навіть дітям… і для не розуміючих батькам». Усі тексти країн, кроків, FAQ, бюджету, меню й форми переписані короткими реченнями; терміни пояснено в дужках (бакалаврат, магістратура, семестр, НМТ, Studienkolleg, uni-assist, ÖH, AMS, IND, MedAT, WO/HBO, HAVO/VWO, numerus fixus, §24). Суми, дати, рівні мови й застереження не змінено — незалежний рецензент звірив кожну пару рядків (P0 немає; P1/P2 правки внесено).
+- Форма консультації: обов’язковий телефон (≥ 9 цифр), приблизний рівень німецької й англійської (A1–A2 / B1–B2 / C1–C2 / не знаю / не вчив), необов’язкова стать вступника; усе потрапляє в текст заявки для Telegram.
+- Картки «Крок N з 4» на ПК беруть горизонтальне фото 1600 px (NL — 900 px) замість вертикального 480 px — фон більше не розмитий.
+- Відкрите (поза цим ходом): три посилання Universität Wien повертають 404; факт про НМТ (з літнього семестру 2027) варто перезвірити на сторінці країн Uni Wien.
