@@ -1,6 +1,6 @@
-// Консультація: та сама логіка й тексти; бульбашка Telegram стоїть під полями, над кнопкою (не ховається під клавіатуру).
+// Консультація: заявка йде лише в Telegram-бота Indigo через Worker (applyUrl). Бульбашка-превʼю стоїть під полями, над кнопкою.
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowRight, ArrowUpRight, Check, Copy } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { countries, type Country } from "./admissions";
 import { applyUrl } from "@/site.config";
 
@@ -13,27 +13,20 @@ export function Consultation({ country }: { country: Country }) {
   const [german, setGerman] = useState("Не знаю");
   const [english, setEnglish] = useState("Не знаю");
   const [gender, setGender] = useState("");
-  const [draft, setDraft] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
   const [trap, setTrap] = useState("");
   const sentPanel = useRef<HTMLDivElement>(null);
-  const [copied, setCopied] = useState(false);
-  const [copyError, setCopyError] = useState(false);
   const [touched, setTouched] = useState({ name: false, phone: false, stage: false });
   const nameError = touched.name && !name.trim();
   const phoneOk = phone.replace(/\D/g, "").length >= 9;
   const phoneError = touched.phone && !phoneOk;
   const stageError = touched.stage && !stage;
-  const preview = useRef<HTMLDivElement>(null);
   const nameInput = useRef<HTMLInputElement>(null);
   const phoneInput = useRef<HTMLInputElement>(null);
   const stageInput = useRef<HTMLSelectElement>(null);
   useEffect(() => {
     setDestination(countries[country].name);
-    setDraft("");
     setStatus("idle");
-    setCopied(false);
-    setCopyError(false);
   }, [country]);
   async function prepare(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -45,40 +38,23 @@ export function Consultation({ country }: { country: Country }) {
       else stageInput.current?.focus();
       return;
     }
-    const text =
-      `Вітаю, Indigo! Хочу записатися на безкоштовну консультацію щодо вступу.\n\nІм’я: ${name.trim()}\nТелефон: ${phone.trim()}\nКраїна: ${destination}\nМій етап: ${stage}\nНімецька: ${german}\nАнглійська: ${english}${gender ? `\nСтать: ${gender}` : ""}${question.trim() ? `\nЗапитання: ${question.trim()}` : ""}`;
-    if (applyUrl) {
-      setStatus("sending");
-      try {
-        const response = await fetch(applyUrl, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ name: name.trim(), phone: phone.trim(), country: destination, stage, german, english, gender, question: question.trim(), website: trap }),
-        });
-        const result = await response.json().catch(() => null);
-        if (response.ok && result?.ok) {
-          setStatus("sent");
-          requestAnimationFrame(() => sentPanel.current?.focus());
-          return;
-        }
-      } catch {
-        // мережа чи Worker недоступні — нижче запасний шлях через Telegram
-      }
-      setStatus("failed");
-    }
-    setDraft(text);
-    setCopied(false);
-    setCopyError(false);
-    requestAnimationFrame(() => preview.current?.focus());
-  }
-  async function copy() {
+    setStatus("sending");
     try {
-      await navigator.clipboard.writeText(draft);
-      setCopied(true);
-      setCopyError(false);
+      const response = await fetch(applyUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: name.trim(), phone: phone.trim(), country: destination, stage, german, english, gender, question: question.trim(), website: trap }),
+      });
+      const result = await response.json().catch(() => null);
+      if (response.ok && result?.ok) {
+        setStatus("sent");
+        requestAnimationFrame(() => sentPanel.current?.focus());
+        return;
+      }
     } catch {
-      setCopyError(true);
+      // мережа чи Worker недоступні — показуємо помилку, дані у формі лишаються
     }
+    setStatus("failed");
   }
   return (
     <section className="consultation day" id="consultation" aria-labelledby="consultation-title">
@@ -111,10 +87,10 @@ export function Consultation({ country }: { country: Country }) {
                 </button>
               </div>
             </div>
-          ) : !draft ? (
+          ) : (
             <form onSubmit={prepare} noValidate>
               <h3>Заявка на консультацію</h3>
-              <p className="form-help">Заповніть кілька полів — і надішлете заявку в Telegram.</p>
+              <p className="form-help">Заповніть кілька полів — і заявка одразу прийде в Indigo.</p>
               <div className="field">
                 <label htmlFor="applicant-name">Ваше ім’я</label>
                 <input
@@ -231,7 +207,7 @@ export function Consultation({ country }: { country: Country }) {
                 />
               </div>
               <div className="tg-preview" aria-hidden="true">
-                <p className="tg-head">@Natalia_Indigo · так виглядатиме ваша заявка</p>
+                <p className="tg-head">Так виглядатиме ваша заявка</p>
                 <p className="tg-bubble">
                   Вітаю, Indigo! Хочу записатися на безкоштовну консультацію щодо вступу.
                   <br /><br />
@@ -256,40 +232,18 @@ export function Consultation({ country }: { country: Country }) {
               </div>
               <div className="submit-dock">
                 <button type="submit" className="cta cta-ink form-submit" disabled={status === "sending"} aria-busy={status === "sending" || undefined}>
-                  {applyUrl ? (status === "sending" ? "Надсилаємо…" : "Надіслати заявку") : "Підготувати заявку"} <ArrowRight size={19} />
+                  {status === "sending" ? "Надсилаємо…" : status === "failed" ? "Спробувати ще раз" : "Надіслати заявку"} <ArrowRight size={19} />
                 </button>
               </div>
+              {status === "failed" ? (
+                <p className="field-error" role="alert">
+                  Не вдалося надіслати заявку. Перевірте інтернет і натисніть «Спробувати ще раз» або зателефонуйте: <a href="tel:+380506093398">+380 50 609 33 98</a>.
+                </p>
+              ) : null}
               <p className="privacy-note">
-                {applyUrl
-                  ? "Після натискання заявка одразу прийде в Indigo. Нічого більше робити не треба."
-                  : "Спочатку перевірте текст, потім надішліть його в Telegram @Natalia_Indigo. Сайт сам нічого не надсилає."}
+                Після натискання заявка одразу прийде в Indigo. Нічого більше робити не треба.
               </p>
             </form>
-          ) : (
-            <div ref={preview} className="draft-panel" tabIndex={-1}>
-              <p className="label">{status === "failed" ? "Не вдалося надіслати автоматично" : "Заявку підготовлено"}</p>
-              <h3>{status === "failed" ? "Надішліть через Telegram" : "Залишилося надіслати"}</h3>
-              <p className="form-help">Перевірте текст. У чаті Telegram натисніть «Надіслати», щоб Indigo отримав вашу заявку.</p>
-              <label className="sr-only" htmlFor="request-preview">Текст заявки</label>
-              <textarea id="request-preview" className="tg-bubble draft-text" readOnly rows={13} value={draft} />
-              <a className="cta cta-ink form-submit" href={"https://t.me/Natalia_Indigo?text=" + encodeURIComponent(draft)} target="_blank" rel="noreferrer">Відкрити Telegram <ArrowUpRight size={19} /></a>
-              <div className="draft-actions">
-                <button type="button" onClick={() => { setDraft(""); setStatus("idle"); requestAnimationFrame(() => nameInput.current?.focus()); }}>
-                  Змінити дані
-                </button>
-                <button type="button" onClick={copy}>
-                  {copied ? <Check size={16} /> : <Copy size={16} />}
-                  <span key={copied ? "c" : "n"}>{copied ? "Скопійовано" : "Скопіювати текст"}</span>
-                </button>
-              </div>
-              <p role="status" className="privacy-note">
-                {copyError
-                  ? "Виділіть текст заявки вище та скопіюйте вручну."
-                  : copied
-                    ? "Текст скопійовано. Його можна вставити в чат @Natalia_Indigo."
-                    : "Якщо текст не з’явиться в Telegram, скопіюйте його та вставте в чат."}
-              </p>
-            </div>
           )}
         </div>
       </div>
